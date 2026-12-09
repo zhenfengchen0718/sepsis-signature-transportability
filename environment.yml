@@ -1,0 +1,23 @@
+name: sepsis-signatures
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - numpy
+  - pandas
+  - scipy
+  - scikit-learn
+  - statsmodels
+  - matplotlib-base
+  - seaborn
+  - pillow
+  - openpyxl
+  # BLAS: OpenBLAS avoids a silent crash of scipy.linalg observed with MKL 2026 on Windows
+  - libblas=*=*openblas
+  - libcblas=*=*openblas
+  - liblapack=*=*openblas
+  - pip
+  - pip:
+      - pymupdf        # PDF inspection (optional)
+      - gseapy
+      - pydeseq2

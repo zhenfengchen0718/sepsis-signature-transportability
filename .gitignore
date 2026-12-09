@@ -1,0 +1,34 @@
+# data (downloaded from GEO, not tracked)
+data/*
+!data/README.md
+
+# analysis outputs
+results/*
+!results/.gitkeep
+figures/*
+!figures/.gitkeep
+
+# R
+.Rhistory
+.RData
+.Rproj.user/
+*.Rproj
+
+# Python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# OS / editors
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# large/binary artifacts
+*.rds
+*.RDS
+*.h5ad
+*.tif
+*.TIFF
