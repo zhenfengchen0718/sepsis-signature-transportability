@@ -1,3 +1,9 @@
+> **状态：已完成。** 仓库已发布于 
+> https://github.com/zhenfengchen0718/sepsis-signature-transportability
+> 以下内容保留作为记录与后续更新参考。
+
+---
+
 # 如何把本仓库发布到网上（3 选 1）
 
 本目录已经初始化成 git 仓库并完成首次提交（commit `6b65610`，35 个文件），
