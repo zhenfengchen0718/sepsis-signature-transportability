@@ -139,6 +139,16 @@ Rscript scripts/R/01_prepare.R
 
 ---
 
+
+### Print-grade figure scripts
+
+Figures are generated at final journal size (170 mm width) and exported at 600 dpi:
+
+- `70_rebuild_figs_hi.R` — Figures 2–4
+- `71_rebuild_fig356.R` — Figures 3, 5 and 6
+- `72_fig1_print.py` — Figure 1 (matplotlib)
+- `73_additional_file1.R` — Additional file 1 (consensus clustering supplement)
+
 ## Reproducibility notes
 
 - Random seeds are fixed: **2026** for model fitting, **123** for clustering.
