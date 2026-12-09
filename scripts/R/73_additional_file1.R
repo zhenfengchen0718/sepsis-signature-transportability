@@ -69,8 +69,24 @@ pP <- ggplot(tab, aes(k, PAC)) +
   labs(x = 'Number of clusters (k)', y = 'Proportion of ambiguous clustering (%)',
        title = 'Cluster ambiguity') +
   theme_bw(base_size = 9)
-tt <- tableGrob <- NULL
-print(pP)
+
+## 簇大小表（用 geom_text 绘制，避免依赖额外包）
+lab <- data.frame(
+  y = rev(seq_len(nrow(tab))),
+  k = sprintf('k = %d', tab$k),
+  pac = sprintf('%.1f%%', tab$PAC),
+  sz = gsub('  +', '  ', tab$sizes)
+)
+pT <- ggplot(lab) +
+  annotate('text', x = 0.05, y = max(lab$y) + 0.8, label = 'Cluster sizes', hjust = 0,
+           size = 3.1, fontface = 'bold') +
+  geom_text(aes(x = 0.05, y = y, label = k), hjust = 0, size = 2.7) +
+  geom_text(aes(x = 0.95, y = y, label = sz), hjust = 0, size = 2.7) +
+  scale_x_continuous(limits = c(0, 3.2)) +
+  scale_y_continuous(limits = c(0.4, max(lab$y) + 1.4)) +
+  theme_void(base_size = 9)
+
+print(pP / pT + plot_layout(heights = c(1.6, 1)))
 dev.off()
 cat('saved Additional_file_1.pdf\n')
 print(tab)
